@@ -1,0 +1,125 @@
+\documentclass[aspectratio=169,fontset=none]{ctexbeamer}
+
+% ============================================================================
+% 一键切换风格、强调色与数学字体：
+%   style    可选: minimal | classic | hybrid
+%   accent   可选: gold | red
+%   mathfont 可选: Libertinus Math | TeX Gyre Termes Math | TeX Gyre Pagella Math | Latin Modern Math
+% ============================================================================
+\usepackage[style=minimal, accent=gold, mathfont=Libertinus Math]{swufebeamer}
+
+\title[演示文稿短标题]{学术汇报演示文稿标题}
+\subtitle{副标题或汇报主题说明}
+\author[作者姓名]{作者姓名}
+\institute[西南财经大学]{西南财经大学}
+\date{\today}
+\swufecovertext{经世济民 · 孜孜以求}
+
+\begin{document}
+
+% 1. 封面页
+\maketitlepage
+
+% 2. 第一节：样式与配色
+\section{样式与配色}
+
+\begin{frame}{卡片与强调色示例}{展示主色、暖金与砖红三种配色组件}
+  \begin{block}{标准信息卡片（主色：西财蓝 \texttt{\#0068B7}）}
+    \small 这里是标准信息卡片的示例正文，适用于定义、核心观点或背景说明。
+  \end{block}
+
+  \begin{columns}[T, onlytextwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{goldblock}{暖金强调卡片 \quad\goldtag{暖金标签}}
+        \small
+        \begin{itemize}
+          \item 使用 \goldhl{暖金高亮} 突出关键结论与重点数据。
+          \item 卡片色号：\texttt{\#C59638}。
+        \end{itemize}
+      \end{goldblock}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{redblock}{砖红强调卡片 \quad\redtag{砖红标签}}
+        \small
+        \begin{itemize}
+          \item 使用 \redhl{砖红高亮} 标注注意事项或核心差异。
+          \item 卡片色号：\texttt{\#B83B3B}。
+        \end{itemize}
+      \end{redblock}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.2em}
+  \centering
+  {\scriptsize \bluetag{主色标签}\;\; \goldtag{暖金标签}\;\; \redtag{砖红标签}\qquad
+  行内高亮：\bluehl{西财蓝} / \goldhl{暖金} / \redhl{砖红}}
+\end{frame}
+
+% 3. 第二节：公式与图片
+\section{公式与图片}
+
+\begin{frame}{数学公式与图片占位符}{无衬线正文 + OpenType 数学字体}
+  \begin{columns}[T, onlytextwidth]
+    \begin{column}{0.50\textwidth}
+      \small
+      行内公式示例：$f(x) = \alpha x^2 + \beta x + \gamma$，满足 $\alpha > 0$。
+
+      \vspace{0.3em}
+      居中公式示例：
+      \[
+        y_i = \beta_0 + \sum_{k=1}^{p} \beta_k x_{ik} + \varepsilon_i
+      \]
+
+      \begin{block}{排版说明}
+        \footnotesize 正文为 \texttt{Noto Sans CJK SC}，等宽字体为 \texttt{Noto Sans Mono CJK SC}，公式为 \texttt{Libertinus Math}。
+      \end{block}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \draw[swufeBorder, line width=1pt, fill=swufeLight, rounded corners=3pt]
+          (0,0) rectangle (6.2,4.2);
+        \draw[swufeBorder, dashed] (0,0) -- (6.2,4.2);
+        \draw[swufeBorder, dashed] (0,4.2) -- (6.2,0);
+        \node[fill=swufeLight, inner sep=4pt, align=center, text=swufeMuted, font=\small]
+          at (3.1,2.1) {\textbf{图片占位符}\\[2pt]\scriptsize 16:10 / 替换为 \texttt{\textbackslash includegraphics}};
+      \end{tikzpicture}
+      \par\vspace{0.2em}
+      {\scriptsize\color{swufeMuted}图 1：示例图片说明文字}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 4. 第三节：表格示例
+\section{表格示例}
+
+\begin{frame}{简洁三线表示例}{支持行高亮与重点数值强调}
+  \centering
+  {\small
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \textbf{指标名称} & \textbf{组别 A} & \textbf{组别 B} & \textbf{组别 C} & \textbf{合计 / 基准} \\
+    \midrule
+    \rowcolor{swufeGoldBg}
+    核心指标 X & $12.40$ & $15.80$ & $18.20$ & \redhl{$21.50$} \\
+    辅助指标 Y & $3.15$ & $3.42$ & $3.68$ & $3.95$ \\
+    参考指标 Z & $0.82$ & $0.85$ & $0.88$ & $0.91$ \\
+    \midrule
+    样本量（$N$） & 120 & 135 & 150 & 405 \\
+    \bottomrule
+  \end{tabular}}
+  \tabnote{注：这里可以放置简短的表格注释或数据来源说明。}
+
+  \vspace{0.5em}
+  \begin{tcolorbox}[enhanced, boxrule=0pt, frame hidden, colback=swufeLight,
+    borderline west={2.6pt}{0pt}{swufeBlue}, arc=2pt, sharp corners=west,
+    left=8pt, right=8pt, top=5pt, bottom=5pt]
+    \footnotesize \bluetag{小结}\;\; 使用 \texttt{booktabs} 三线表配合浅暖金行底色（\texttt{swufeGoldBg}）和 \texttt{\textbackslash redhl\{\}} 突出关键数值。
+  \end{tcolorbox}
+\end{frame}
+
+% 5. 致谢页
+\makethankspage[敬请各位老师与同学批评指正！]{作者姓名 \quad\textbar\quad 西南财经大学 \quad\textbar\quad \texttt{author@swufe.edu.cn}}
+
+\end{document}

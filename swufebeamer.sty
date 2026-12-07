@@ -1,0 +1,657 @@
+% ============================================================================
+% swufebeamer.sty
+% 西南财经大学经济学院 Beamer 美化主题
+% 用法：
+% \usepackage[style=minimal, accent=gold]{swufebeamer}
+% style 可选: minimal | classic | hybrid
+% accent 可选: gold | red
+% ============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{swufebeamer}[2026/12/07 v1.0 SWUFE Economics Beamer Theme]
+
+\RequirePackage{kvoptions}
+\RequirePackage{etoolbox}
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins}
+\RequirePackage{booktabs}
+\RequirePackage{colortbl}
+\RequirePackage{array}
+\RequirePackage{mathtools}
+\RequirePackage{unicode-math}
+
+\usetikzlibrary{calc,positioning}
+
+% ----------------------------------------------------------------------------
+% 1. 宏包选项
+% ----------------------------------------------------------------------------
+\SetupKeyvalOptions{
+  family=swufe,
+  prefix=swufe@
+}
+\DeclareStringOption[minimal]{style}
+\DeclareStringOption[gold]{accent}
+\DeclareStringOption[Libertinus Math]{mathfont}
+\DeclareBoolOption[true]{sectionpage}
+\ProcessKeyvalOptions*
+
+% ----------------------------------------------------------------------------
+% 2. 色彩体系
+% ----------------------------------------------------------------------------
+\definecolor{swufeBlue}{HTML}{0068B7}     % 西财官方 VI 标准蓝
+\definecolor{swufeNavy}{HTML}{1E3A5F}     % 沉稳藏青
+\definecolor{swufeBlueDark}{HTML}{2B568A} % 深校徽蓝
+\definecolor{swufeLight}{HTML}{F3F6FA}    % 极浅灰蓝底色
+\definecolor{swufeBorder}{HTML}{D6E0EC}   % 细分隔线
+\definecolor{swufeText}{HTML}{222933}     % 正文深炭灰
+\definecolor{swufeMuted}{HTML}{6B7785}    % 辅助灰
+
+% 两种强调色
+\definecolor{swufeGold}{HTML}{C59638}     % 暖金强调色
+\definecolor{swufeGoldDark}{HTML}{9A7222} % 深暖金
+\definecolor{swufeGoldBg}{HTML}{FCF8EE}   % 浅暖金底色
+
+\definecolor{swufeRed}{HTML}{B83B3B}      % 砖红强调色
+\definecolor{swufeRedBg}{HTML}{FDF3F3}    % 浅砖红底色
+
+% 根据 accent 选项设置当前主强调色
+\ifdefstring{\swufe@accent}{red}{%
+  \colorlet{swufeAccent}{swufeRed}%
+  \colorlet{swufeAccentText}{swufeRed}%
+  \colorlet{swufeAccentBg}{swufeRedBg}%
+}{%
+  \colorlet{swufeAccent}{swufeGold}%
+  \colorlet{swufeAccentText}{swufeGoldDark}%
+  \colorlet{swufeAccentBg}{swufeGoldBg}%
+}
+
+% ----------------------------------------------------------------------------
+% 3. 字体与基础 Beamer 设置
+% ----------------------------------------------------------------------------
+\usefonttheme{professionalfonts}
+\setsansfont{Noto Sans}
+\setmonofont{Noto Sans Mono CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setmathfont{\swufe@mathfont}
+
+% 清除冗余导航图标
+\setbeamertemplate{navigation symbols}{}
+
+% 页面边距
+\setbeamersize{text margin left=0.85cm, text margin right=0.85cm}
+
+% 基础配色
+\setbeamercolor{normal text}{fg=swufeText, bg=white}
+\setbeamercolor{structure}{fg=swufeBlue}
+\setbeamercolor{alerted text}{fg=swufeAccentText}
+\setbeamercolor{example text}{fg=swufeBlueDark}
+\setbeamercolor{title}{fg=swufeNavy}
+\setbeamercolor{subtitle}{fg=swufeMuted}
+\setbeamercolor{author}{fg=swufeText}
+\setbeamercolor{institute}{fg=swufeMuted}
+\setbeamercolor{date}{fg=swufeMuted}
+\setbeamercolor{frametitle}{fg=swufeNavy, bg=white}
+\setbeamercolor{framesubtitle}{fg=swufeMuted}
+\setbeamercolor{caption name}{fg=swufeBlue}
+
+% 列表样式：清爽扁平几何符号
+\setbeamertemplate{itemize item}{%
+  \raisebox{0.18ex}{\tikz\fill[swufeBlue] (0,0) rectangle (0.42em,0.42em);}%
+}
+\setbeamertemplate{itemize subitem}{%
+  \raisebox{0.22ex}{\tikz\fill[swufeAccent] (0,0) circle (0.16em);}%
+}
+\setbeamertemplate{itemize subsubitem}{%
+  \textcolor{swufeMuted}{\textendash}%
+}
+\setbeamertemplate{enumerate item}{%
+  \tikz[baseline=(char.base)]{%
+    \node[shape=circle, fill=swufeBlue, text=white, inner sep=1pt,
+          minimum size=1.25em, font=\scriptsize\bfseries] (char) {\insertenumlabel};%
+  }%
+}
+\setbeamertemplate{enumerate subitem}{%
+  \textcolor{swufeBlue}{\bfseries\insertenumlabel.\insertsubenumlabel}%
+}
+
+% 目录样式
+\setbeamertemplate{section in toc}{%
+  \leavevmode\leftskip=0.2em%
+  \tikz[baseline=(num.base)]{%
+    \node[rounded corners=2pt, fill=swufeBlue, text=white,
+          font=\scriptsize\bfseries, inner xsep=4pt, inner ysep=2pt] (num)
+          {\ifnum\inserttocsectionnumber<10 0\fi\inserttocsectionnumber};%
+  }\hspace{0.6em}%
+  {\color{swufeNavy}\bfseries\inserttocsection}\par\vspace{0.35em}%
+}
+\setbeamertemplate{section in toc shaded}{%
+  \leavevmode\leftskip=0.2em%
+  \tikz[baseline=(num.base)]{%
+    \node[rounded corners=2pt, fill=swufeBorder, text=swufeMuted,
+          font=\scriptsize\bfseries, inner xsep=4pt, inner ysep=2pt] (num)
+          {\ifnum\inserttocsectionnumber<10 0\fi\inserttocsectionnumber};%
+  }\hspace{0.6em}%
+  {\color{swufeMuted}\inserttocsection}\par\vspace{0.35em}%
+}
+
+% 段落与行距微调
+\setlength{\parskip}{0.35em}
+\renewcommand{\baselinestretch}{1.12}
+
+% ----------------------------------------------------------------------------
+% 4. 现代扁平卡片
+% ----------------------------------------------------------------------------
+\tcbset{
+  swufecard/.style n args={3}{
+    enhanced,
+    boxrule=0pt,
+    frame hidden,
+    colback=#2,
+    colbacktitle=#2,
+    coltitle=#3,
+    fonttitle=\bfseries\small,
+    borderline west={2.6pt}{0pt}{#1},
+    arc=2pt,
+    sharp corners=west,
+    left=8pt,
+    right=8pt,
+    top=1pt,
+    bottom=4pt,
+    toptitle=3.5pt,
+    bottomtitle=1pt,
+    before skip=3.5pt,
+    after skip=3.5pt
+  }
+}
+
+% 重定义标准 block / alertblock / exampleblock
+\renewenvironment{block}[1]{%
+  \begin{tcolorbox}[swufecard={swufeBlue}{swufeLight}{swufeNavy}, title={#1}]%
+}{%
+  \end{tcolorbox}%
+}
+
+\renewenvironment{alertblock}[1]{%
+  \begin{tcolorbox}[swufecard={swufeAccent}{swufeAccentBg}{swufeAccentText}, title={#1}]%
+}{%
+  \end{tcolorbox}%
+}
+
+\renewenvironment{exampleblock}[1]{%
+  \begin{tcolorbox}[swufecard={swufeNavy}{swufeLight}{swufeNavy}, title={#1}]%
+}{%
+  \end{tcolorbox}%
+}
+
+% 专门用于展示/使用两种强调色的卡片环境
+\newenvironment{goldblock}[1]{%
+  \begin{tcolorbox}[swufecard={swufeGold}{swufeGoldBg}{swufeGoldDark}, title={#1}]%
+}{%
+  \end{tcolorbox}%
+}
+
+\newenvironment{redblock}[1]{%
+  \begin{tcolorbox}[swufecard={swufeRed}{swufeRedBg}{swufeRed}, title={#1}]%
+}{%
+  \end{tcolorbox}%
+}
+
+% 行内强调与小标签宏
+\newcommand{\bluehl}[1]{\textcolor{swufeBlue}{\bfseries #1}}
+\newcommand{\goldhl}[1]{\textcolor{swufeGoldDark}{\bfseries #1}}
+\newcommand{\redhl}[1]{\textcolor{swufeRed}{\bfseries #1}}
+\newcommand{\accenthl}[1]{\textcolor{swufeAccentText}{\bfseries #1}}
+
+\newcommand{\swufetag}[3]{%
+  \tikz[baseline=(t.base)]{%
+    \node[rounded corners=2pt, fill=#1, text=#2,
+          inner xsep=4.5pt, inner ysep=1.5pt, font=\scriptsize\bfseries] (t) {#3};%
+  }%
+}
+\newcommand{\bluetag}[1]{\swufetag{swufeBlue!14}{swufeNavy}{#1}}
+\newcommand{\goldtag}[1]{\swufetag{swufeGold!22}{swufeGoldDark}{#1}}
+\newcommand{\redtag}[1]{\swufetag{swufeRed!15}{swufeRed}{#1}}
+
+% 表格注记辅助命令
+\newcommand{\tabnote}[1]{%
+  \vspace{2pt}\par\noindent{\scriptsize\color{swufeMuted}#1}%
+}
+
+% 封面左上角自定义短句（用于 hybrid 风格）
+\newcommand{\swufe@covertext}{经世济民 · 孜孜以求}
+\newcommand{\swufecovertext}[1]{\renewcommand{\swufe@covertext}{#1}}
+
+% Logo 路径配置
+\newcommand{\swufelogofull}{logo/swufefull.png}
+\newcommand{\swufelogobadge}{logo/swufelogo.png}
+\newcommand{\swufelogobanner}{logo/swufebanner.png}
+
+% 统一背景校徽水印
+\newcommand{\swufeWatermark}{%
+  \IfFileExists{\swufelogobadge}{%
+    \node[anchor=south east, opacity=0.06, xshift=0.55cm, yshift=-0.55cm]
+      at (current page.south east)
+      {\includegraphics[width=6.0cm]{\swufelogobadge}};
+  }{}%
+}
+
+% 统一蓝金分割线色块
+% 用法：\swufeAccentBar[总长度]{高度}
+\newcommand{\swufeAccentBar}[2][3.6cm]{%
+  \begin{tikzpicture}[baseline=0pt]
+    \pgfmathsetlengthmacro{\swufebarlen}{#1}%
+    \pgfmathsetlengthmacro{\swufebarh}{#2}%
+    \fill[swufeBlue] (0,0) rectangle (0.72*\swufebarlen, \swufebarh);
+    \fill[swufeAccent] (0.76*\swufebarlen, 0) rectangle (\swufebarlen, \swufebarh);
+  \end{tikzpicture}%
+}
+
+% 统一正文页眉底部分割线
+% #1 = 总宽度，#2 = 蓝金色块左缩进
+\newcommand{\swufeHeaderRule}[2][0pt]{%
+  \noindent\begin{tikzpicture}
+    \fill[swufeBorder] (0,0) rectangle (#2, 0.025);
+    \fill[swufeBlue] (#1,0) rectangle ($(#1,0)+(0.72*2.4cm, 0.055)$);
+    \fill[swufeAccent] ($(#1,0)+(0.76*2.4cm,0)$) rectangle ($(#1,0)+(2.4cm, 0.055)$);
+  \end{tikzpicture}%
+}
+
+% ----------------------------------------------------------------------------
+% 5. 方案 A：minimal
+% ----------------------------------------------------------------------------
+\ifdefstring{\swufe@style}{minimal}{%
+  % 封面页
+  \setbeamertemplate{title page}{%
+    \begin{tikzpicture}[remember picture, overlay]
+      % 右下角统一校徽水印
+      \swufeWatermark
+      % 顶部极细西财蓝饰线
+      \fill[swufeBlue] (current page.north west) rectangle
+        ($(current page.north east)+(0,-0.12cm)$);
+      % 左上角完整校徽
+      \IfFileExists{\swufelogofull}{%
+        \node[anchor=north west, xshift=1.0cm, yshift=-0.75cm]
+          at (current page.north west)
+          {\includegraphics[height=1.05cm]{\swufelogofull}};
+      }{}
+      % 主内容区
+      \node[anchor=west, text width=13.5cm, align=left,
+            xshift=1.0cm, yshift=-0.45cm] at (current page.west) {%
+        {\fontsize{21}{26}\selectfont\bfseries\color{swufeNavy}\inserttitle\par}%
+        \ifx\insertsubtitle\@empty\else
+          \vspace{0.35em}%
+          {\large\color{swufeMuted}\insertsubtitle\par}%
+        \fi
+        \vspace{0.75em}%
+        \swufeAccentBar[3.8cm]{0.06cm}\par
+        \vspace{0.9em}%
+        {\normalsize\bfseries\color{swufeText}\insertauthor\par}%
+        \vspace{0.25em}%
+        {\small\color{swufeMuted}\insertinstitute\par}%
+        \vspace{0.2em}%
+        {\footnotesize\color{swufeMuted}\insertdate\par}%
+      };
+    \end{tikzpicture}%
+  }
+
+  % 页眉留白
+  \setbeamertemplate{headline}{}
+
+  % 帧标题：标题 + 细分隔线
+  \setbeamertemplate{frametitle}{%
+    \vspace{0.22cm}%
+    {\fontsize{14.5}{17}\selectfont\bfseries\color{swufeNavy}\insertframetitle}%
+    \ifx\insertframesubtitle\@empty\else
+      \par\vspace{1pt}{\footnotesize\color{swufeMuted}\insertframesubtitle}%
+    \fi
+    \par\vspace{0.12cm}%
+    \swufeHeaderRule{\textwidth}%
+    \vspace{-0.15cm}%
+  }
+
+  % 页脚：极简短标题 + 页码 + 底部细进度条
+  \setbeamertemplate{footline}{%
+    \ifnum\c@framenumber>0%
+      \begin{tikzpicture}[remember picture, overlay]
+        % 底部进度条背景
+        \fill[swufeBorder!60] (current page.south west) rectangle
+          ($(current page.south east)+(0,0.065cm)$);
+        % 底部进度条前景
+        \pgfmathsetmacro{\swufeprog}{%
+          \inserttotalframenumber>0 ? min(1, \insertframenumber/\inserttotalframenumber) : 0%
+        }%
+        \fill[swufeBlue] (current page.south west) rectangle
+          ($(current page.south west)+(\swufeprog*\paperwidth, 0.065cm)$);
+        % 页脚文字
+        \node[anchor=south west, xshift=0.85cm, yshift=0.14cm,
+              font=\scriptsize, text=swufeMuted] at (current page.south west)
+          {\insertshorttitle\ \textbar\ \insertsectionhead};
+        \node[anchor=south east, xshift=-0.85cm, yshift=0.14cm,
+              font=\scriptsize\bfseries, text=swufeNavy] at (current page.south east)
+          {\insertframenumber\,/\,\inserttotalframenumber};
+      \end{tikzpicture}%
+    \fi
+    \vspace{0.48cm}%
+  }
+
+  % 章节过渡页
+  \setbeamertemplate{section page}{%
+    \begin{tikzpicture}[remember picture, overlay]
+      \swufeWatermark
+      \fill[swufeBlue] (current page.north west) rectangle
+        ($(current page.north east)+(0,-0.12cm)$);
+      % 左侧大章节号与标题
+      \node[anchor=west, xshift=1.1cm, yshift=0.35cm, text width=6.6cm, align=left]
+        at (current page.west) {%
+        {\fontsize{36}{40}\selectfont\bfseries\color{swufeBlue!28}%
+          \ifnum\thesection<10 0\fi\thesection\par}%
+        \vspace{-0.2em}%
+        {\fontsize{20}{25}\selectfont\bfseries\color{swufeNavy}\insertsectionhead\par}%
+        \vspace{0.55em}%
+        \swufeAccentBar[3.2cm]{0.06cm}%
+      };
+      % 右侧精简目录进度
+      \node[anchor=west, xshift=8.6cm, yshift=0.1cm, text width=6.2cm, align=left]
+        at (current page.west) {%
+        {\scriptsize\bfseries\color{swufeMuted}报告脉络\par}\vspace{0.4em}%
+        \tableofcontents[currentsection, hideallsubsections]%
+      };
+    \end{tikzpicture}%
+  }
+}{}
+
+% ----------------------------------------------------------------------------
+% 6. 方案 B：classic
+% ----------------------------------------------------------------------------
+\ifdefstring{\swufe@style}{classic}{%
+  % 封面页：白底顶部校徽 + 藏青深色主标题卡片 + 规范答辩信息栏
+  \setbeamertemplate{title page}{%
+    \begin{tikzpicture}[remember picture, overlay]
+      % 右下角统一校徽水印
+      \swufeWatermark
+      % 顶部细藏青饰条
+      \fill[swufeNavy] (current page.north west) rectangle
+        ($(current page.north east)+(0,-0.16cm)$);
+      % 顶部完整校徽
+      \IfFileExists{\swufelogofull}{%
+        \node[anchor=north west, xshift=0.95cm, yshift=-0.65cm]
+          at (current page.north west)
+          {\includegraphics[height=1.0cm]{\swufelogofull}};
+      }{}
+      \node[anchor=north east, xshift=-0.95cm, yshift=-0.92cm,
+            font=\footnotesize\bfseries, text=swufeBlue]
+        at (current page.north east) {学术报告与论文答辩};
+      % 中部深藏青标题横幅
+      \fill[swufeNavy] ($(current page.west)+(0,1.42cm)$) rectangle
+        ($(current page.east)+(0,-1.28cm)$);
+      \fill[swufeAccent] ($(current page.west)+(0,-1.28cm)$) rectangle
+        ($(current page.east)+(0,-1.36cm)$);
+      \node[anchor=west, text width=13.8cm, align=left,
+            xshift=1.0cm, yshift=0.07cm] at (current page.west) {%
+        {\fontsize{19.5}{25}\selectfont\bfseries\color{white}\inserttitle\par}%
+        \ifx\insertsubtitle\@empty\else
+          \vspace{0.4em}%
+          {\normalsize\color{swufeBorder}\insertsubtitle\par}%
+        \fi
+      };
+      % 底部作者/学院/日期信息
+      \node[anchor=north west, xshift=1.0cm, yshift=-1.75cm, text width=13.5cm, align=left]
+        at (current page.west) {%
+        {\normalsize\bfseries\color{swufeNavy}\insertauthor}\quad
+        {\small\color{swufeMuted}\textbar\quad\insertinstitute\par}%
+        \vspace{0.35em}%
+        {\footnotesize\color{swufeMuted}\insertdate\par}%
+      };
+    \end{tikzpicture}%
+  }
+
+  % 顶部精简章节导航栏
+  \setbeamertemplate{headline}{%
+    \begin{beamercolorbox}[wd=\paperwidth, ht=0.52cm, dp=0.14cm]{section in head/foot}%
+      \begin{tikzpicture}[remember picture, overlay]
+        \fill[swufeNavy] (current page.north west) rectangle
+          ($(current page.north east)+(0,-0.62cm)$);
+        \fill[swufeAccent] ($(current page.north west)+(0,-0.62cm)$) rectangle
+          ($(current page.north east)+(0,-0.66cm)$);
+      \end{tikzpicture}%
+      \hspace{0.55cm}\tiny\color{white}%
+      \insertsectionnavigationhorizontal{0.92\paperwidth}{\hskip0pt plus1filll}{}%
+    \end{beamercolorbox}%
+  }
+  \setbeamercolor{section in head/foot}{fg=white, bg=swufeNavy}
+  \setbeamercolor{section in head/foot shaded}{fg=swufeBorder!65!swufeNavy, bg=swufeNavy}
+
+  % 帧标题：浅灰蓝底色带
+  \setbeamertemplate{frametitle}{%
+    \nointerlineskip%
+    \begin{beamercolorbox}[wd=\paperwidth, ht=0.88cm, dp=0.22cm,
+                           leftskip=0.85cm, rightskip=0.85cm]{frametitle}%
+      {\fontsize{14}{16}\selectfont\bfseries\color{swufeNavy}\insertframetitle}%
+      \ifx\insertframesubtitle\@empty\else
+        \hspace{0.6em}{\footnotesize\color{swufeMuted}\insertframesubtitle}%
+      \fi
+    \end{beamercolorbox}%
+    \nointerlineskip%
+    \swufeHeaderRule{\textwidth}%
+  }
+  \setbeamercolor{frametitle}{fg=swufeNavy, bg=swufeLight}
+
+  % 经典三栏页脚
+  \setbeamertemplate{footline}{%
+    \ifnum\c@framenumber>0%
+      \leavevmode\hbox{%
+        \begin{beamercolorbox}[wd=0.28\paperwidth, ht=0.46cm, dp=0.14cm,
+                               leftskip=0.6cm]{author in head/foot}%
+          \scriptsize\insertshortauthor
+        \end{beamercolorbox}%
+        \begin{beamercolorbox}[wd=0.50\paperwidth, ht=0.46cm, dp=0.14cm,
+                               center]{title in head/foot}%
+          \scriptsize\insertshorttitle
+        \end{beamercolorbox}%
+        \begin{beamercolorbox}[wd=0.22\paperwidth, ht=0.46cm, dp=0.14cm,
+                               right, rightskip=0.6cm]{date in head/foot}%
+          \scriptsize\bfseries\insertframenumber\,/\,\inserttotalframenumber
+        \end{beamercolorbox}%
+      }%
+    \fi
+  }
+  \setbeamercolor{author in head/foot}{fg=white, bg=swufeNavy}
+  \setbeamercolor{title in head/foot}{fg=white, bg=swufeBlue}
+  \setbeamercolor{date in head/foot}{fg=swufeNavy, bg=swufeLight}
+
+  % 章节过渡页：经典带大纲卡片
+  \setbeamertemplate{section page}{%
+    \begin{tikzpicture}[remember picture, overlay]
+      \swufeWatermark
+      \fill[swufeNavy] (current page.north west) rectangle
+        ($(current page.north east)+(0,-1.45cm)$);
+      \fill[swufeAccent] ($(current page.north west)+(0,-1.45cm)$) rectangle
+        ($(current page.north east)+(0,-1.52cm)$);
+      \node[anchor=west, xshift=1.0cm, yshift=-0.72cm,
+            font=\large\bfseries, text=white] at (current page.north west)
+        {第 \thesection{} 部分\quad\textbar\quad\insertsectionhead};
+      \node[anchor=north west, xshift=1.1cm, yshift=-2.15cm, text width=12.5cm]
+        at (current page.north west) {%
+        \tableofcontents[currentsection, hideallsubsections]%
+      };
+    \end{tikzpicture}%
+  }
+}{}
+
+% ----------------------------------------------------------------------------
+% 7. 方案 C：hybrid
+% ----------------------------------------------------------------------------
+\ifdefstring{\swufe@style}{hybrid}{%
+  % 封面页：左侧深藏青仪式感面板 + 右侧高对比度白底排版与淡水印
+  \setbeamertemplate{title page}{%
+    \begin{tikzpicture}[remember picture, overlay]
+      % 左侧深藏青面板
+      \fill[swufeNavy] (current page.south west) rectangle
+        ($(current page.north west)+(5.1cm,0)$);
+      % 竖向西财蓝 + 强调色分割装饰线
+      \fill[swufeBlue] ($(current page.south west)+(5.1cm,0)$) rectangle
+        ($(current page.north west)+(5.24cm,0)$);
+      \fill[swufeAccent] ($(current page.south west)+(5.1cm,0)$) rectangle
+        ($(current page.south west)+(5.24cm,2.7cm)$);
+      % 左侧装饰几何线与自定义短句
+      \draw[white, opacity=0.18, line width=0.8pt]
+        ($(current page.north west)+(0.75cm,-1.0cm)$) --
+        ($(current page.north west)+(4.35cm,-1.0cm)$);
+      \node[anchor=north west, xshift=0.75cm, yshift=-1.28cm,
+            text width=3.8cm, align=left, text=white]
+        at (current page.north west) {%
+        {\raggedright\small\bfseries\color{swufeAccent}\swufe@covertext\par}%
+      };
+      \node[anchor=south west, xshift=0.75cm, yshift=0.85cm,
+            text width=3.8cm, align=left, text=white]
+        at (current page.south west) {%
+        {\small\bfseries\insertauthor\par}%
+        \vspace{0.3em}%
+        {\scriptsize\color{swufeBorder}\insertinstitute\par}%
+        \vspace{0.25em}%
+        {\scriptsize\color{swufeBorder!80}\insertdate}%
+      };
+      % 右下角统一校徽水印
+      \swufeWatermark
+      % 右上角完整西财校徽
+      \IfFileExists{\swufelogofull}{%
+        \node[anchor=north west, xshift=6.0cm, yshift=-0.85cm]
+          at (current page.north west)
+          {\includegraphics[height=1.0cm]{\swufelogofull}};
+      }{}
+      % 右侧主标题区
+      \node[anchor=west, text width=9.2cm, align=left,
+            xshift=6.0cm, yshift=-0.35cm] at (current page.west) {%
+        {\fontsize{21}{27}\selectfont\bfseries\color{swufeNavy}\inserttitle\par}%
+        \ifx\insertsubtitle\@empty\else
+          \vspace{0.45em}%
+          {\normalsize\color{swufeMuted}\insertsubtitle\par}%
+        \fi
+        \vspace{0.85em}%
+        \swufeAccentBar[3.8cm]{0.06cm}%
+      };
+    \end{tikzpicture}%
+  }
+
+  % 正文页眉留白
+  \setbeamertemplate{headline}{}
+
+  % 正文帧标题：左侧垂直西财蓝胶囊条 + 标题
+  \setbeamertemplate{frametitle}{%
+    \vspace{0.20cm}%
+    \tikz[baseline=-0.3ex]{\fill[swufeBlue, rounded corners=1pt] (0,-0.16cm) rectangle (0.11cm,0.34cm);}%
+    \hspace{0.20cm}%
+    {\fontsize{14.5}{17}\selectfont\bfseries\color{swufeNavy}\insertframetitle}%
+    \ifx\insertframesubtitle\@empty\else
+      \par\vspace{1pt}\hspace{0.34cm}{\footnotesize\color{swufeMuted}\insertframesubtitle}%
+    \fi
+    \par\vspace{0.10cm}%
+    \swufeHeaderRule{\textwidth}%
+    \vspace{-0.15cm}%
+  }
+
+  % 底部极简页脚 + 细进度条
+  \setbeamertemplate{footline}{%
+    \ifnum\c@framenumber>0%
+      \begin{tikzpicture}[remember picture, overlay]
+        \fill[swufeBorder!60] (current page.south west) rectangle
+          ($(current page.south east)+(0,0.07cm)$);
+        \pgfmathsetmacro{\swufeprog}{%
+          \inserttotalframenumber>0 ? min(1, \insertframenumber/\inserttotalframenumber) : 0%
+        }%
+        \fill[swufeNavy] (current page.south west) rectangle
+          ($(current page.south west)+(\swufeprog*\paperwidth, 0.07cm)$);
+        \node[anchor=south west, xshift=0.85cm, yshift=0.14cm,
+              font=\scriptsize, text=swufeMuted] at (current page.south west)
+          {\insertshortauthor\ \textbar\ \insertshorttitle};
+        \node[anchor=south east, xshift=-0.85cm, yshift=0.14cm,
+              font=\scriptsize\bfseries, text=swufeNavy] at (current page.south east)
+          {\insertframenumber\,/\,\inserttotalframenumber};
+      \end{tikzpicture}%
+    \fi
+    \vspace{0.48cm}%
+  }
+
+  % 深藏青全幅章节过渡页
+  \setbeamertemplate{section page}{%
+    \begin{tikzpicture}[remember picture, overlay]
+      \fill[swufeNavy] (current page.south west) rectangle (current page.north east);
+      % 右侧几何装饰条
+      \fill[swufeBlue, opacity=0.35]
+        ($(current page.north east)+(-2.2cm,0)$) --
+        (current page.north east) --
+        (current page.south east) --
+        ($(current page.south east)+(-3.8cm,0)$) -- cycle;
+      \swufeWatermark
+      \fill[swufeAccent]
+        ($(current page.south west)+(0,0)$) rectangle
+        ($(current page.south east)+(0,0.10cm)$);
+      % 章节编号与标题
+      \node[anchor=west, xshift=1.35cm, yshift=0.25cm, text width=11.5cm, align=left]
+        at (current page.west) {%
+        {\fontsize{42}{44}\selectfont\bfseries\color{swufeAccent}%
+          \ifnum\thesection<10 0\fi\thesection\par}%
+        \vspace{0.15em}%
+        {\fontsize{22}{28}\selectfont\bfseries\color{white}\insertsectionhead\par}%
+        \vspace{0.7em}%
+        \swufeAccentBar[3.2cm]{0.06cm}\par
+        \vspace{0.8em}%
+        {\footnotesize\color{swufeBorder}\insertshorttitle}%
+      };
+    \end{tikzpicture}%
+  }
+}{}
+
+% ----------------------------------------------------------------------------
+% 8. 自动章节过渡页 + 封面/致谢页快捷命令
+% ----------------------------------------------------------------------------
+\ifswufe@sectionpage
+  \AtBeginSection[]{%
+    \begin{frame}[plain, noframenumbering]
+      \sectionpage
+    \end{frame}%
+  }
+\fi
+
+% 快捷封面页
+\newcommand{\maketitlepage}{%
+  \begin{frame}[plain, noframenumbering]
+    \titlepage
+  \end{frame}%
+}
+
+% 快捷致谢页
+\newcommand{\makethankspage}[2][感谢各位专家与老师的批评指正！]{%
+  \begin{frame}[plain, noframenumbering]
+    \begin{tikzpicture}[remember picture, overlay]
+      \fill[swufeLight] (current page.south west) rectangle (current page.north east);
+      \fill[swufeNavy] (current page.north west) rectangle
+        ($(current page.north east)+(0,-0.14cm)$);
+      \fill[swufeAccent] (current page.south west) rectangle
+        ($(current page.south east)+(0,0.10cm)$);
+      \IfFileExists{\swufelogobadge}{%
+        \node[anchor=center, opacity=0.055] at (current page.center)
+          {\includegraphics[width=6.8cm]{\swufelogobadge}};
+      }{}
+      \node[anchor=center, text width=13.5cm, align=center] at ($(current page.center)+(0,0.45cm)$) {%
+        {\fontsize{28}{34}\selectfont\bfseries\color{swufeNavy}谢\quad 谢\quad 聆\quad 听\par}%
+        \vspace{0.45em}%
+        {\normalsize\color{swufeBlue}\bfseries #1\par}%
+        \vspace{0.8em}%
+        \swufeAccentBar[3.2cm]{0.06cm}\par
+        \vspace{0.9em}%
+        {\small\color{swufeMuted}#2}%
+      };
+      \IfFileExists{\swufelogobanner}{%
+        \node[anchor=south, yshift=0.55cm] at (current page.south)
+          {\includegraphics[height=0.72cm]{\swufelogobanner}};
+      }{}
+    \end{tikzpicture}%
+  \end{frame}%
+}
+
+\endinput

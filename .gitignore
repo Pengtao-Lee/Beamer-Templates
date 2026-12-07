@@ -1,0 +1,17 @@
+# LaTeX 编译输出与临时文件
+build/
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
+
+# 系统与编辑器缓存
+.DS_Store
+Thumbs.db
