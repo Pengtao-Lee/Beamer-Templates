@@ -8,6 +8,14 @@
 | :---: | :---: | :---: |
 | ![minimal](preview/cover_minimal.png) | ![classic](preview/cover_classic.png) | ![hybrid](preview/cover_hybrid.png) |
 
+## PowerPoint 模板
+
+下载 [Minimal](powerpoint/SWUFE-Minimal.potx)、[Classic](powerpoint/SWUFE-Classic.potx) 或 [Hybrid](powerpoint/SWUFE-Hybrid.potx)。三份 `.potx` 均为 16:9，采用默认暖金强调色，各包含 8 张示例幻灯片和 7 种可复用版式。
+
+- 用 PowerPoint 打开模板，编辑后保存为 `.pptx`。可在「开始 → 新建幻灯片」选择封面、章节过渡、标题与正文、卡片与强调色、公式与图片、三线表或致谢版式。
+- 可直接编辑示例文字、表格和公式，并通过图片占位符插入图片。校徽、固定页眉页脚和装饰色条可在「视图 → 幻灯片母版」中调整。为尽量保持原排版，可安装 `fonts/` 中的 Noto Sans 和 Noto Sans CJK SC。
+- 正文页使用 PowerPoint 自动页码，按整份演示文稿的顺序显示。章节调整后，可手动同步目录和导航。
+
 ## 快速开始
 
 ### 环境要求
@@ -64,5 +72,6 @@ latexmk main.tex
 ├── .latexmkrc        # LuaLaTeX 编译配置
 ├── fonts/            # 内置字体文件
 ├── logo/             # 西南财经大学校徽素材
+├── powerpoint/       # 三套 PowerPoint 模板
 └── preview/          # 三套风格的封面预览图
 ```
