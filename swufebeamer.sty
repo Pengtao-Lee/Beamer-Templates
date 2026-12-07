@@ -71,12 +71,47 @@
 % 3. 字体与基础 Beamer 设置
 % ----------------------------------------------------------------------------
 \usefonttheme{professionalfonts}
-\setsansfont{Noto Sans}
-\setmonofont{Noto Sans Mono CJK SC}
-\setCJKsansfont{Noto Sans CJK SC}
-\setCJKmainfont{Noto Serif CJK SC}
-\setCJKmonofont{Noto Sans Mono CJK SC}
-\setmathfont{\swufe@mathfont}
+\setsansfont{NotoSans}[
+  Path           = fonts/,
+  Extension      = .ttf,
+  UprightFont    = *-Regular,
+  BoldFont       = *-Bold,
+  ItalicFont     = *-Italic,
+  BoldItalicFont = *-BoldItalic
+]
+\setmonofont{NotoSansCJK}[
+  Path        = fonts/,
+  Extension   = .ttc,
+  FontIndex   = 7,
+  UprightFont = *-Regular,
+  BoldFont    = *-Bold
+]
+\setCJKsansfont{NotoSansCJK}[
+  Path        = fonts/,
+  Extension   = .ttc,
+  FontIndex   = 2,
+  UprightFont = *-Regular,
+  BoldFont    = *-Bold
+]
+\setCJKmainfont{NotoSansCJK}[
+  Path        = fonts/,
+  Extension   = .ttc,
+  FontIndex   = 2,
+  UprightFont = *-Regular,
+  BoldFont    = *-Bold
+]
+\setCJKmonofont{NotoSansCJK}[
+  Path        = fonts/,
+  Extension   = .ttc,
+  FontIndex   = 7,
+  UprightFont = *-Regular,
+  BoldFont    = *-Bold
+]
+\ifdefstring{\swufe@mathfont}{Libertinus Math}{%
+  \setmathfont{LibertinusMath-Regular.otf}[Path=fonts/]%
+}{%
+  \setmathfont{\swufe@mathfont}%
+}
 
 % 清除冗余导航图标
 \setbeamertemplate{navigation symbols}{}

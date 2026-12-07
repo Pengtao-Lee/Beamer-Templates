@@ -13,10 +13,10 @@
 ### 环境要求
 
 - TeX 发行版（TeX Live / MiKTeX），使用 **LuaLaTeX** 编译（项目已内置 `.latexmkrc`）
-- 推荐安装字体：
+- 所需字体已全部内置于 `fonts/` 目录，开箱即用，无需额外安装系统字体：
   - 正文：`Noto Sans`、`Noto Sans CJK SC`
   - 等宽：`Noto Sans Mono CJK SC`
-  - 数学：`Libertinus Math`（默认，可切换其他 OpenType 数学字体）
+  - 数学：`Libertinus Math`（默认，也可通过 `mathfont` 切换系统已安装的其他 OpenType 数学字体）
 
 ### 编译命令
 
@@ -62,6 +62,7 @@ latexmk main.tex
 ├── main.tex          # 主模板入口与通用示例
 ├── swufebeamer.sty   # 主题样式宏包
 ├── .latexmkrc        # LuaLaTeX 编译配置
+├── fonts/            # 内置字体文件（开箱即用）
 ├── logo/             # 西南财经大学校徽素材
 └── preview/          # 三套风格的封面预览图
 ```
